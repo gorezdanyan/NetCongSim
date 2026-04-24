@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ցանցի գերբեռվածության սիմուլյատոր</title>
+    <link rel="stylesheet" href="style.css">
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!--header-->
+      <div class="hdr">
+        <div class="hdr-title">Network Congestion Control Simulator</div>
+        <div class="stats">
+          <div class="stat">
+            <span class="sl">Հանգույցներ</span>
+            <span class="sv ok" id="sN">8</span>
+          </div>
+          <div class="stat">
+            <span class="sl">Գերբեռնված են</span>
+            <span class="sv ok" id="sC">0</span>
+          </div>
+          <div class="stat">
+            <span class="sl">Փաթեթների կորուստ %</span>
+            <span class="sv ok" id="sL">0.0</span>
+          </div>
+          <div class="stat">
+            <span class="sl">Թողունակություն</span>
+            <span class="sv ok" id="sT">100%</span>
+          </div>
+        </div>
+      </div>
+      <div class="main">
+        <!--topology-->
+        <div class="panel canvas-panel">
+          <div class="ph">
+            <span>Ցանցի տոպոլոգիա &nbsp;·&nbsp; <span id="algoBadge"></span>
+            </span>
+            <div class="dot"></div>
+          </div>
+          <canvas id="netCanvas"></canvas>
+        </div>
+        <div class="rcol">
+          <!--control-->
+          <div class="panel ctrl-panel">
+            <div class="ph">
+              <span>Ցանցի կարգավորումներ</span>
+            </div>
+            <div class="ctrl">
+              <div class="sec">Ցանցի կարգավորում</div>
+              <div class="slg">
+                <div class="slg-row">
+                  <span>Ինտենսիվություն</span>
+                  <span class="slg-val" id="vL">60%</span>
+                </div>
+                <input type="range" id="sLoad" min="0" max="100" value="60">
+              </div>
+              <div class="slg">
+                <div class="slg-row">
+                  <span>Հերթի չափ (փաթեթ)</span>
+                  <span class="slg-val" id="vQ">100</span>
+                </div>
+                <input type="range" id="sQueue" min="10" max="300" value="100">
+              </div>
+              <div class="slg">
+                <div class="slg-row">
+                  <span>Վերականգմնան արագություն</span>
+                  <span class="slg-val" id="vR">50%</span>
+                </div>
+                <input type="range" id="sRecov" min="1" max="100" value="50">
+              </div>
+              <div class="sec" style="margin-top:8px">Ալգորիթմ</div>
+              <select id="algoSel">
+                <option value="aimd">AIMD (Additive Inc / Multiplicative Dec)</option>
+                <option value="red">RED (Random Early Detection)</option>
+                <option value="codel">CoDel (Controlled Delay)</option>
+                <option value="acoa">ACOA</option>
+              </select>
+              <div class="brow">
+                <button class="btn b-go" id="btnStart" onclick="toggleSim()">&#9654; ՍԿԻԶԲ</button>
+                <button class="btn b-red" onclick="injectCong()">&#9889; ԳԵՐԲԵՌՆՎԱԾՈՒԹՅՈՒՆ</button>
+              </div>
+              <div class="brow">
+                <button class="btn b-gray" onclick="resetSim()">&#8635; Վերակայել</button>
+                <button class="btn b-gray" onclick="newTopo()">&#8862; Տոպոլոգիա</button>
+              </div>
+            </div>
+          </div>
+          <!--logs-->
+          <div class="panel log-panel">
+            <div class="ph">
+              <span>Լոգեր</span>
+            </div>
+            <div class="log-body" id="logEl"></div>
+          </div>
+        </div>
+        <div class="bottom-row">
+          <div class="panel">
+            <div class="ph">
+              <span>Հանգույցների մետրիկաներ</span>
+            </div>
+            <div class="mtr" id="mtrEl"></div>
+          </div>
+          <div class="panel" style="display:flex;flex-direction:column;">
+            <div class="ph">
+              <span>Թողունակություն և փաթեթների կորուստ</span>
+            </div>
+            <canvas id="chartCanvas" height="90"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+
+  </body>
+</html>
